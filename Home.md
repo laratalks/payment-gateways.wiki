@@ -33,4 +33,6 @@ You should define a route that handles your return url,the first thing you shoul
 
 ###GatewayManager class
 Gateway manager acts like a facade (and also a factory) around the features you have, it instantiates new providers for you, allows you to subscribe on gateway events, etc.
- 
+
+###Examples
+See (examples)[https://github.com/laratalks/payment-gateways/tree/master/examples] folder for more details.
