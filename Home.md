@@ -16,7 +16,7 @@ Providers are our external payment handlers like Zarinpal, Saman, Payline etc.
 ###Pinging
 In the context of this repo, pinging is the action of making request to the needed **provider** to ensure it is alive.
 
-##Provider swapping
+###Provider swapping
 If given provider fails during pinging process(Unsuccessful request to the given ping url in config), you have the option by automatically replace it by another provider, for example if **Zarinpal** provider dies you have the option to replace it by **Saman** provider.
 
 ###Payment Request
@@ -27,6 +27,9 @@ Your payment request should contain a payload which allows you track your paymen
 
  - Amount: The amount you want to be paid by user.
  - Redirect URL: The URL user should be redirected to after coming from the payment provider, you should embed all unique data into this URL(for example if you have order_id or transaction_id : http://mysite.com/order-finalizers/?transaction_id=121212&order_id=23558
+
+###Verifying request
+You should define a route that handles your return url,the first thing you should do inside your route handler is to verify that it is for the requested payment, to do you need to call the **verify** method on the provider instance, that's it if it returns **true** you can go ahead and make the order completed or if it throws an exception you mark the order as **incomplete** or what strategy you like. 
 
 ###GatewayManager class
 Gateway manager acts like a facade (and also a factory) around the features you have, it instantiates new providers for you, allows you to subscribe on gateway events, etc.
